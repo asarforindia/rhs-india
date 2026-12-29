@@ -1,66 +1,73 @@
-<p align="center"><img src="banner.svg" alt="Rural Health Statistics of India: an open data explorer. India map coloured by Sub Centre adequacy, 2022-23, with headline dataset numbers." width="100%"></p>
+<p align="center"><img src="banner.svg" alt="Rural Health Statistics of India data explorer. Map of India coloured by Sub Centre adequacy in 2022-23, with the size of the dataset." width="100%"></p>
 
 # Rural Health Statistics of India: Data Explorer
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21966746.svg)](https://doi.org/10.5281/zenodo.21966746)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21966745.svg)](https://doi.org/10.5281/zenodo.21966745)
 [![License: CC BY-NC-ND 4.0](https://img.shields.io/badge/License-CC%20BY--NC--ND%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-nd/4.0/)
 
-An interactive explorer built on an analysis-ready dataset compiled from the
-Government of India's Rural Health Statistics annual reports, 2005 to 2022-23.
+An interactive page on India's rural health centres and their staff. It is built from the
+Government of India's Rural Health Statistics annual reports, 2005 to 2024-25. Since 2022-23
+the report is called Health Dynamics of India.
 
-**Live site:** enable GitHub Pages on this repository (Settings, Pages, deploy
-from branch, `main` and `/root`) and the dashboard is served at
-https://suraj-bhor.github.io/rhs-india/
+**Open the explorer:** https://asarforindia.github.io/rhs-india/
+
+## Version 1.1 replaces version 1.0
+
+Version 1.0 had wrong, missing and misplaced numbers in many years. Every number has since been checked
+against the government reports again and corrected. If you have version 1.0, please stop using it and ask
+for version 1.1. The [codebook](CODEBOOK.md) lists how many values changed in each year (section 9).
+
+Version 1.1 also adds:
+
+- the 2023-24 and 2024-25 reports
+- the number of health facilities in each district, for 16 of the 21 years
 
 ## About the dataset
 
-- 2,31,597 observations: one row per Year, State, Indicator and Value.
-- 863 indicators across 12 domains, harmonised from 1,010 raw column names
-  across the two reporting eras (2005-18 and 2019-23).
-- All 36 States and Union Territories, with boundary changes tracked
-  explicitly (Telangana 2014, J&K and Ladakh 2019-20, the DNH and
-  Daman & Diu merger 2020).
-- Special values preserved as reported: `*` and `**` mark surpluses,
-  `NA` not available, `N App` not applicable. Never coerced to zero.
-- Verified with 1,300+ automated checks, including value by value comparison
-  against the printed source tables.
+- 21 years, 2005 to 2025. A year means 31 March, so 2025 is the 2024-25 report.
+- 1,121 indicators under 12 topics, and 2,71,381 state-level values.
+- All 36 States and Union Territories. The files have 38 names, because two territories merged in 2020.
+- 71,815 district-level values. There is no usable district table for 2006, 2010, 2011, 2013 and 2018.
+- Special marks are kept as the reports print them and are never changed to zero: `*` and `**` mean
+  surplus, `NA` means not available, and `N App` means not applicable.
+- Mistakes in the reports themselves are kept as printed. The main ones are listed in the codebook.
 
-## Integrity
+**Take care with 2024 and 2025.** The last two reports work out the required number of Sub Centres, PHCs and
+CHCs in a different way and do not say why. Do not compare adequacy or shortfall in these years with earlier
+years. The codebook explains this in section 6.
 
-Each release is distributed as a single archive with a `CHECKSUMS.txt` manifest
-(SHA-256 per file), so recipients can verify integrity. The v1.0 distribution
-archive `RHS_dataset_v1.0.zip` has SHA-256:
+## Getting the data
+
+The dataset is shared on request for non-commercial research. Fill in the
+[request form](https://forms.gle/nTs7S2qjqMCrHDpn9) with your details and how you plan to use the data.
+We read every request, and if it is approved we email you a download link.
+
+The [codebook](CODEBOOK.md) is open to everyone. It explains the indicator names, the special values,
+boundary changes, how the data was checked, and its limits.
+
+## Checking your copy
+
+The version 1.1 file `RHS_dataset_v1.1.zip` has this SHA-256:
 
 ```
-2d8350f253e1eb747980d7ed4a9aa37a5111af0d879b88f6fd225b9381c91fda
+ffe30ce20d00ca0d915448c97f4d188ff562b5723ad552c22c92e7cb60b7f7c1
 ```
 
-## Data availability
-
-The dataset is currently shared on request while it is being prepared for
-formal release. Write to the maintainer with a line on your intended use and
-the files will be sent to you: the long format table, the indicator
-dictionary, per year tables for 2005 to 2023, and twelve thematic tables in
-CSV and XLSX.
-
-Full documentation — indicator naming, special-value semantics, the two
-reporting eras, boundary changes, verification, changelog and known
-limitations — is in [`CODEBOOK.md`](CODEBOOK.md).
+The zip also contains `CHECKSUMS.txt`, which lists the SHA-256 of the files inside it.
 
 ## License
 
 The compiled dataset, documentation and Data Explorer are licensed
-[**CC BY-NC-ND 4.0**](https://creativecommons.org/licenses/by-nc-nd/4.0/)
-(Attribution — NonCommercial — NoDerivatives). See [`LICENSE`](LICENSE). The underlying facility
-and workforce figures are Government of India material (MoHFW, Rural Health
-Statistics reports); this project claims no rights over them.
+[**CC BY-NC-ND 4.0**](https://creativecommons.org/licenses/by-nc-nd/4.0/): credit us, non-commercial use
+only, no modified versions. See [`LICENSE`](LICENSE). The figures themselves come from the Ministry of Health
+& Family Welfare, Government of India, and this project claims no rights over them.
 
 ## How to cite
 
 Plain text:
 
 ```
-Bhor, S., & Zadey, S. (2026). Rural Health Statistics of India — harmonised dataset, 2005–2023 (Version 1.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.21966746
+Bhor, S., & Zadey, S. (2026). Rural Health Statistics of India — harmonised dataset, 2005–2025 (Version 1.1) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.21966745
 ```
 
 BibTeX:
@@ -68,12 +75,12 @@ BibTeX:
 ```bibtex
 @dataset{bhor_zadey_2026_rhs,
   author    = {Bhor, Suraj and Zadey, Siddhesh},
-  title     = {{Rural Health Statistics of India --- harmonised dataset, 2005--2023}},
+  title     = {{Rural Health Statistics of India --- harmonised dataset, 2005--2025}},
   year      = {2026},
-  version   = {1.0},
+  version   = {1.1},
   publisher = {Zenodo},
-  doi       = {10.5281/zenodo.21966746},
-  url       = {https://doi.org/10.5281/zenodo.21966746}
+  doi       = {10.5281/zenodo.21966745},
+  url       = {https://doi.org/10.5281/zenodo.21966745}
 }
 ```
 
@@ -81,6 +88,5 @@ BibTeX:
 
 We thank Yash Jawale for valuable feedback on the release of the dashboard.
 
-This is an independent research compilation, not an official publication of
-the Ministry of Health & Family Welfare. For policy citation, cross-check
-figures against the original report of the relevant year.
+This is an independent research compilation, not an official publication of the Ministry of Health &
+Family Welfare. If you use a figure for policy, check it against the original report of that year.
